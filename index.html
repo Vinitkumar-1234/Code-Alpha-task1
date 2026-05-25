@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polyglot | Premium Language Translation Tool</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons for clean UI elements -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Premium Ambient Glow Elements for Dark Mode -->
+    <div class="ambient-glow bg-glow-1"></div>
+    <div class="ambient-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-language"></i>
+                </div>
+                <h1>Polyglot</h1>
+                <span class="badge">v2.0</span>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button class="icon-btn theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <!-- History Drawer Button -->
+                <button class="icon-btn history-toggle-btn" id="history-toggle" title="View Translation History" aria-label="View History">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="translation-workspace">
+            <div class="workspace-card">
+                
+                <!-- Translators Header Controls (Languages Selector and Swap) -->
+                <div class="translation-controls">
+                    <!-- Source Language custom select -->
+                    <div class="custom-select" id="source-select-container">
+                        <button class="select-trigger" id="source-trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="flag-icon"><i class="fa-solid fa-globe"></i></span>
+                            <span class="selected-text">English</span>
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="select-dropdown">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" placeholder="Search language..." class="search-input" id="source-search">
+                            </div>
+                            <ul class="options-list" id="source-options" role="listbox">
+                                <!-- Populated dynamically by script.js -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Swap button -->
+                    <button class="swap-btn" id="swap-languages" title="Swap Languages" aria-label="Swap languages">
+                        <i class="fa-solid fa-right-left"></i>
+                    </button>
+
+                    <!-- Target Language custom select -->
+                    <div class="custom-select" id="target-select-container">
+                        <button class="select-trigger" id="target-trigger" aria-haspopup="listbox" aria-expanded="false">
+                            <span class="flag-icon"><i class="fa-solid fa-globe"></i></span>
+                            <span class="selected-text">Spanish</span>
+                            <i class="fa-solid fa-chevron-down chevron"></i>
+                        </button>
+                        <div class="select-dropdown">
+                            <div class="search-box">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" placeholder="Search language..." class="search-input" id="target-search">
+                            </div>
+                            <ul class="options-list" id="target-options" role="listbox">
+                                <!-- Populated dynamically by script.js -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panels Grid -->
+                <div class="panels-grid">
+                    <!-- Source panel (Left / Top) -->
+                    <div class="panel-card source-panel">
+                        <div class="panel-header">
+                            <span class="panel-label" id="source-label">Source Language</span>
+                            <button class="clear-btn" id="clear-input" title="Clear Text" aria-label="Clear Text">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="textarea-container">
+                            <textarea id="source-text" placeholder="Type or paste text to translate... (e.g., Hello, how are you?)" maxlength="5000" autofocus></textarea>
+                        </div>
+
+                        <div class="panel-footer">
+                            <div class="tool-group">
+                                <!-- Voice Typing -->
+                                <button class="tool-btn" id="voice-typing" title="Voice Typing (Speech-to-Text)" aria-label="Voice input">
+                                    <i class="fa-solid fa-microphone"></i>
+                                </button>
+                                <!-- Text-to-Speech (Source) -->
+                                <button class="tool-btn" id="speak-source" title="Listen (Text-to-Speech)" aria-label="Listen source">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                            </div>
+                            <div class="character-count">
+                                <span id="char-current">0</span> / <span id="char-max">5000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Target panel (Right / Bottom) -->
+                    <div class="panel-card target-panel">
+                        <div class="panel-header">
+                            <span class="panel-label" id="target-label">Target Language</span>
+                            <span class="translation-engine">
+                                <i class="fa-solid fa-bolt"></i> Auto-translating
+                            </span>
+                        </div>
+                        
+                        <div class="textarea-container output-container">
+                            <!-- Translation skeleton loader -->
+                            <div class="skeleton-loader" id="skeleton-loader">
+                                <div class="skeleton-line shimmer"></div>
+                                <div class="skeleton-line shimmer"></div>
+                                <div class="skeleton-line shimmer"></div>
+                            </div>
+                            <textarea id="target-text" placeholder="Translation will appear here..." readonly></textarea>
+                        </div>
+
+                        <div class="panel-footer">
+                            <div class="tool-group">
+                                <!-- Text-to-Speech (Target) -->
+                                <button class="tool-btn" id="speak-target" title="Listen (Text-to-Speech)" aria-label="Listen target">
+                                    <i class="fa-solid fa-volume-high"></i>
+                                </button>
+                                <!-- Copy Button -->
+                                <button class="tool-btn" id="copy-target" title="Copy Translation" aria-label="Copy to clipboard">
+                                    <i class="fa-solid fa-copy"></i>
+                                </button>
+                            </div>
+                            
+                            <!-- Custom Pronunciation Options -->
+                            <div class="tts-controls" id="tts-controls-container">
+                                <label for="tts-speed" title="Adjust audio reading speed"><i class="fa-solid fa-gauge-high"></i> Speed</label>
+                                <select id="tts-speed" class="mini-select">
+                                    <option value="0.75">Slow</option>
+                                    <option value="1.0" selected>Normal</option>
+                                    <option value="1.25">Fast</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <button class="translate-btn" id="manual-translate" aria-label="Translate text now">
+                        <span class="btn-text">Translate</span>
+                        <i class="fa-solid fa-arrow-right btn-arrow"></i>
+                        <div class="loader-spinner" id="btn-spinner"></div>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Translation History Panel (Slide-out Drawer) -->
+        <aside class="history-drawer" id="history-drawer" aria-hidden="true">
+            <div class="drawer-header">
+                <h3>Translation History</h3>
+                <button class="icon-btn close-drawer" id="close-history" aria-label="Close history">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="drawer-content">
+                <div class="history-actions">
+                    <button class="btn btn-danger-outline" id="clear-all-history">
+                        <i class="fa-solid fa-trash-can"></i> Clear All History
+                    </button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <!-- History logs populated dynamically via JS -->
+                    <div class="empty-history">
+                        <i class="fa-solid fa-folder-open empty-icon"></i>
+                        <p>No recent translations found</p>
+                        <span>Your recent work will be automatically saved here.</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Overlay for Drawer -->
+        <div class="drawer-overlay" id="drawer-overlay"></div>
+
+        <!-- Toast Notification Alert -->
+        <div class="toast-notification" id="toast" role="alert" aria-live="assertive">
+            <i class="fa-solid fa-check-circle toast-icon"></i>
+            <span class="toast-message">Translation Copied!</span>
+        </div>
+
+        <footer class="app-footer">
+            <p>Designed with <i class="fa-solid fa-heart accent-text animate-pulse"></i>. Keyless Translation powered by MyMemory Open-API.</p>
+        </footer>
+    </div>
+
+    <!-- Application Script -->
+    <script src="script.js"></script>
+</body>
+</html>
